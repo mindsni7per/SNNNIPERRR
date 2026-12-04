@@ -1,0 +1,45 @@
+SNIPER BOT: FILES AND SETUP
+
+BOT FOLDER (bot/)
+  Put these in the same folder as your bot.py:
+    launcher.py          (new, from this package)
+    dashboard_web.py     (new, from this package)
+    requirements.txt     (new, from this package)
+  Keep your existing bot.py, extras.py, features.py, leveling.py,
+  sniper_extras2.py, gifcards.py, gifmaker.py exactly as they are.
+  bot.py is NOT edited.
+  Optional: emojis/ folder, bot_banner.png
+
+SITE FOLDER (site/)
+  Copy your site files (index.html, commands.html, features/, terms/,
+  privacy/, style.css, site.js, sniper-mascot.png, og-banner.png) here,
+  then replace dashboard/index.html with the one from this package.
+  In site.js, change API_BASE to "https://api.snipe.wisp.uno" and LOGIN to
+  API_BASE + "/api/auth/login" (see site.js.patch.txt).
+  In privacy/index.html, replace the "Dashboard login data" list item
+  (see privacy-login-line.txt).
+
+DISCORD DEVELOPER PORTAL (application 1571238975090335884)
+  OAuth2 -> Redirects: add https://api.snipe.wisp.uno/api/auth/callback
+  Bot -> Privileged Gateway Intents: Server Members, Presence, Message Content
+
+RAILWAY, BOT SERVICE
+  Start command: python launcher.py      (change this from "python bot.py")
+  Volume mounted at /data
+  Variables:
+    DISCORD_TOKEN=...            (keep secret)
+    DISCORD_CLIENT_SECRET=...    (keep secret)
+    DISCORD_CLIENT_ID=1571238975090335884
+    DATA_FILE=/data/vouches.json
+    API_PUBLIC_URL=https://api.snipe.wisp.uno
+    SITE_URL=https://snipe.wisp.uno
+  Custom domain: api.snipe.wisp.uno
+  Before the first start, put vouches.json into the /data volume.
+
+RAILWAY, SITE SERVICE
+  Root folder: site/ (builds from the Dockerfile)
+  Custom domain: snipe.wisp.uno
+
+CHECK AFTER DEPLOY
+  Log in on the dashboard. Servers without the bot should show "Add Sniper Bot".
+  Do one action (a warning or a closed ticket) and check it shows on the dashboard.
