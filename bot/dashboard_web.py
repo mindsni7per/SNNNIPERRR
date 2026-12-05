@@ -4,8 +4,8 @@ Loaded from bot.py before bot.run(). Reads the running bot through sys.modules["
 Environment variables:
   DISCORD_CLIENT_ID      the bot's application id
   DISCORD_CLIENT_SECRET  from the Discord developer portal (keep secret)
-  API_PUBLIC_URL         https://api.snipe.wisp.uno
-  SITE_URL               https://snipe.wisp.uno
+  API_PUBLIC_URL         https://api.sniper.arqen.site
+  SITE_URL               https://sniper.arqen.site
   DATA_FILE              /data/vouches.json (transcripts are saved beside it)
   PORT                   set by Railway
 """
